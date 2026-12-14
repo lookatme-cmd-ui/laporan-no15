@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Laporan No.15 — Pusat Data & Tugas Kita: semua brand, tugas otomatis, game, tool, dan tautan publik Andr × Muse No.15 dalam satu halaman.">
+<link rel="icon" href="data:,">
+<title>Laporan No.15 — Pusat Data &amp; Tugas Kita</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --bg2:#ece5d8; --card:#fffdf8; --ink:#1d1a24; --muted:#5d5768;
+    --line:#ddd3c2; --scarlet:#c81e3a; --emerald:#0e7a55; --amber:#b97a08;
+    --violet:#6d3bd1; --blue:#1d5fc4; --teal:#0b7d86;
+    --shadow:0 10px 30px rgba(29,26,36,.10);
+    --hero-a:#241128; --hero-b:#5c1226; --hero-c:#0d3b2e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12101a; --bg2:#181423; --card:#1d1929; --ink:#f2ecdf; --muted:#b3a9c4;
+      --line:#332b47; --scarlet:#ff5c7a; --emerald:#3ecf9b; --amber:#f2b04a;
+      --violet:#b18cff; --blue:#6ea8ff; --teal:#4fd2dc;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{min-height:40px;font:inherit}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fdf6ec;
+    background:
+      radial-gradient(700px 380px at 88% -10%, rgba(255,92,122,.45), transparent 60%),
+      radial-gradient(640px 420px at -8% 110%, rgba(62,207,155,.35), transparent 60%),
+      linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));
+  }
+  .hero .wrap{padding:44px 18px 34px;position:relative;z-index:1}
+  .hero .stamp{
+    display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+    border:1px solid rgba(253,246,236,.4);border-radius:999px;
+    padding:5px 14px;font-size:.82rem;letter-spacing:.04em;
+    background:rgba(0,0,0,.22);
+  }
+  .hero .stamp .dot{width:8px;height:8px;border-radius:50%;background:#3ecf9b;box-shadow:0 0 0 0 rgba(62,207,155,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,155,.55)}70%{box-shadow:0 0 0 9px rgba(62,207,155,0)}100%{box-shadow:0 0 0 0 rgba(62,207,155,0)}}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.02;margin:18px 0 6px;letter-spacing:.01em;
+  }
+  h1 .no{color:#ffb3c1;font-style:italic}
+  .hero .sub{font-size:clamp(1.02rem,2.6vw,1.25rem);max-width:44rem;margin:0 0 4px;color:#f6e9d8}
+  .hero .sub b{color:#fff}
+  .hero .meta{color:#d9c9e8;font-size:.92rem;margin:8px 0 0}
+  .hero nav.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero nav.quick a{
+    text-decoration:none;color:#fdf6ec;border:1px solid rgba(253,246,236,.45);
+    padding:9px 16px;border-radius:999px;font-size:.92rem;background:rgba(255,255,255,.06);
+    display:inline-flex;align-items:center;min-height:40px;
+  }
+  .hero nav.quick a:hover,.hero nav.quick a:focus-visible{background:rgba(255,255,255,.18)}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:-26px auto 0;position:relative;z-index:2}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 12px 12px;text-align:center;box-shadow:var(--shadow);
+  }
+  .stat .num{font-family:Georgia,serif;font-size:2rem;font-weight:700;line-height:1}
+  .stat .lbl{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.35}
+  .stat:nth-child(1) .num{color:var(--scarlet)} .stat:nth-child(2) .num{color:var(--teal)}
+  .stat:nth-child(3) .num{color:var(--violet)} .stat:nth-child(4) .num{color:var(--amber)}
+  .stat:nth-child(5) .num{color:var(--blue)}   .stat:nth-child(6) .num{color:var(--emerald)}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- CONTROLS ---------- */
+  .controls{padding:30px 0 6px}
+  .searchbox{position:relative;max-width:560px}
+  .searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+  .searchbox input{
+    width:100%;padding:12px 16px 12px 42px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;
+  }
+  .searchbox input:focus{outline:2px solid var(--scarlet);outline-offset:1px;border-color:transparent}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tab{
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.93rem;font-weight:600;
+  }
+  .tab .count{font-weight:400;color:var(--muted);font-size:.85em;margin-left:5px}
+  .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tab[aria-pressed="true"] .count{color:inherit;opacity:.7}
+  .result-note{color:var(--muted);font-size:.9rem;margin:14px 2px 0;min-height:1.3em}
+
+  /* ---------- CARDS ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:14px 0 8px}
+  @media(max-width:400px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  }
+  .card .bar{height:6px}
+  .card .body{padding:18px 18px 8px;flex:1}
+  .card .cat{font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+  .card h3{margin:6px 0 6px;font-size:1.18rem;line-height:1.3}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--bg)}
+  .card .detail{display:none;padding:4px 18px 6px}
+  .card.open .detail{display:block}
+  .detail ul{margin:8px 0;padding-left:20px;font-size:.93rem}
+  .detail li{margin:4px 0}
+  .detail .links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+  .detail .links a{
+    text-decoration:none;font-size:.88rem;font-weight:600;
+    border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;
+    display:inline-flex;align-items:center;min-height:36px;background:var(--bg);
+  }
+  .detail .links a:hover{border-color:currentColor}
+  .card .foot{padding:10px 18px 16px}
+  .toggle{
+    width:100%;border:none;background:var(--bg2);color:var(--ink);cursor:pointer;
+    border-radius:12px;padding:10px;font-weight:600;font-size:.93rem;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .toggle .chev{transition:transform .25s;display:inline-block}
+  .card.open .toggle .chev{transform:rotate(180deg)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:44px 16px;font-size:1rem}
+  .empty.show{display:block}
+
+  /* category colors */
+  .c-look{color:var(--scarlet)} .b-look{background:linear-gradient(90deg,var(--scarlet),#ff8fa3)}
+  .c-tampu{color:var(--emerald)} .b-tampu{background:linear-gradient(90deg,var(--emerald),#7ed957)}
+  .c-techno{color:var(--violet)} .b-techno{background:linear-gradient(90deg,var(--violet),#4fd2dc)}
+  .c-game{color:var(--amber)} .b-game{background:linear-gradient(90deg,var(--amber),#ff7a45)}
+  .c-auto{color:var(--blue)} .b-auto{background:linear-gradient(90deg,var(--blue),#4fd2dc)}
+  .c-prinsip{color:var(--teal)} .b-prinsip{background:linear-gradient(90deg,var(--teal),var(--emerald))}
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:34px 0 6px}
+  section.block h2{font-family:Georgia,serif;font-size:clamp(1.6rem,4.5vw,2.2rem);margin:0 0 6px}
+  section.block .lead{color:var(--muted);margin:0 0 18px;max-width:46rem}
+
+  /* timeline */
+  .now-line{
+    display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;margin-bottom:20px;box-shadow:var(--shadow);font-size:.95rem;
+  }
+  .now-line .clock{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+  .now-line .next b{color:var(--scarlet)}
+  .timeline{position:relative;margin-left:8px;padding-left:26px;border-left:2px solid var(--line)}
+  .titem{position:relative;padding:9px 0 9px 6px;border-radius:10px}
+  .titem::before{
+    content:"";position:absolute;left:-35px;top:16px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--muted);
+  }
+  .titem.done{opacity:.55}
+  .titem.done::before{background:var(--emerald);border-color:var(--emerald)}
+  .titem.next{background:var(--card);box-shadow:var(--shadow);padding-left:14px;margin-left:-8px;border:1px solid var(--line)}
+  .titem.next::before{left:-27px;border-color:var(--scarlet);background:var(--scarlet)}
+  .titem .time{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;margin-right:10px;white-space:nowrap}
+  .titem .what{font-weight:600}
+  .titem .desc{display:block;color:var(--muted);font-size:.9rem;margin-top:1px}
+  .titem .badge{
+    font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--scarlet);color:#fff;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px;
+  }
+  @media (prefers-color-scheme: dark){.titem .badge{color:#1d1a24}}
+
+  /* drive inventory */
+  .drive{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .drive .col{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+  .drive h3{margin:0 0 2px;font-size:1.08rem}
+  .drive .where{color:var(--muted);font-size:.87rem;margin:0 0 12px}
+  .drive ol{margin:0;padding-left:22px;font-size:.93rem}
+  .drive li{padding:3px 0;border-bottom:1px dashed var(--line)}
+  .drive li:last-child{border-bottom:none}
+  .drive .n{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;line-height:1}
+
+  /* principles */
+  .prins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .prin{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .prin .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--bg2);margin-bottom:10px}
+  .prin .ico svg{width:20px;height:20px}
+  .prin h3{margin:0 0 5px;font-size:1.02rem}
+  .prin p{margin:0;color:var(--muted);font-size:.92rem}
+
+  /* footer links */
+  footer{margin-top:44px;background:var(--bg2);border-top:1px solid var(--line)}
+  footer .wrap{padding:30px 18px 40px}
+  footer h2{font-family:Georgia,serif;margin:0 0 14px;font-size:1.4rem}
+  .footlinks{display:flex;flex-wrap:wrap;gap:9px}
+  .footlinks a{
+    text-decoration:none;font-weight:600;font-size:.92rem;background:var(--card);
+    border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;
+    display:inline-flex;align-items:center;min-height:40px;
+  }
+  .footlinks a:hover{border-color:var(--scarlet);color:var(--scarlet)}
+  footer .fine{color:var(--muted);font-size:.88rem;margin-top:20px;max-width:46rem}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero .stamp .dot{animation:none}
+    .toggle .chev{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="stamp"><span class="dot" aria-hidden="true"></span> Diperbarui 15 Desember 2026 · Pangkalan Kerinci, Riau</span>
+    <h1>Laporan <span class="no">No.15</span></h1>
+    <p class="sub"><b>Pusat Data &amp; Tugas Kita — Andr × Muse No.15.</b><br>
+    Semua brand, tugas otomatis, game, tool, dan tautan publik dalam satu halaman.</p>
+    <p class="meta">Ruang Pertama: Look At Me &amp; TECHNO-WANDRI · Ruang Kedua: Tampu Family · plus game &amp; tool GABUT'ers.</p>
+    <nav class="quick" aria-label="Lompat ke bagian">
+      <a href="#data">📂 Data &amp; Tugas</a>
+      <a href="#jadwal">🕐 Jadwal Harian</a>
+      <a href="#antre">🎬 Antrean Video</a>
+      <a href="#prinsip">🧭 Prinsip Kerja</a>
+      <a href="#tautan">🔗 Tautan Publik</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" aria-label="Statistik ringkas">
+    <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">platform Look At Me</div></div>
+    <div class="stat"><div class="num" data-count="27">0</div><div class="lbl">video Drive dalam antrean</div></div>
+    <div class="stat"><div class="num" data-count="15" data-suffix="+">0</div><div class="lbl">tugas otomatis aktif</div></div>
+    <div class="stat"><div class="num" data-count="11">0</div><div class="lbl">game arcade</div></div>
+    <div class="stat"><div class="num" data-count="12" data-suffix="+">0</div><div class="lbl">halaman publik</div></div>
+    <div class="stat"><div class="num" data-count="14">0</div><div class="lbl">arsip backup harian disimpan</div></div>
+  </div>
+
+  <!-- ============ DATA & TUGAS ============ -->
+  <div class="controls" id="data">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search" type="search" placeholder="Cari tugas, brand, game, platform…" aria-label="Cari data dan tugas">
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter kategori"></div>
+    <p class="result-note" id="resultNote" aria-live="polite"></p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Tidak ada yang cocok dengan pencarian itu. Coba kata lain, misalnya “kelapa”, “game”, atau “backup”.</p>
+
+  <!-- ============ JADWAL ============ -->
+  <section class="block" id="jadwal">
+    <h2>Jadwal Harian Otomatis</h2>
+    <p class="lead">Semua tugas ini berjalan sendiri setiap hari (WIB) dan dicek berkala. Kalau ada yang tertinggal, dikejar di hari yang sama selama aman untuk platform.</p>
+    <div class="now-line">
+      <span class="clock" id="clockWib">--.-- WIB</span>
+      <span class="next" id="nextTask">Memuat jadwal…</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ============ ANTREAN VIDEO ============ -->
+  <section class="block" id="antre">
+    <h2>Antrean Video Drive — 27 Judul</h2>
+    <p class="lead">Tiga seri video yang tayang bertahap mulai dari nomor 01, masing-masing hanya di kanal yang terkait dengan serinya. Foldernya dicek setiap hari untuk video baru.</p>
+    <div class="drive" id="drive"></div>
+  </section>
+
+  <!-- ============ PRINSIP ============ -->
+  <section class="block" id="prinsip">
+    <h2>Prinsip Kerja Kita</h2>
+    <p class="lead">Aturan main yang menjaga semua brand tetap aman dan bertumbuh secara sah.</p>
+    <div class="prins" id="prins"></div>
+  </section>
+</main>
+
+<footer id="tautan">
+  <div class="wrap">
+    <h2>Tautan Publik</h2>
+    <div class="footlinks" id="footlinks"></div>
+    <p class="fine">Laporan No.15 adalah halaman ringkasan publik Andr × Muse No.15. Isinya hanya data dan tautan yang memang terbuka untuk umum — tanpa email, kata sandi, token, atau data pribadi. Halaman ini diterbitkan terpisah dari repo GABUT'ers.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ================= DATA ================= */
+var CATS = [
+  {id:"semua",  label:"Semua"},
+  {id:"look",   label:"Look At Me"},
+  {id:"tampu",  label:"Tampu Family"},
+  {id:"techno", label:"TECHNO-WANDRI"},
+  {id:"game",   label:"Game & Tool"},
+  {id:"auto",   label:"Otomatisasi"},
+  {id:"prinsip",label:"Prinsip"}
+];
+var CAT_LABEL = {look:"Look At Me · Kecantikan", tampu:"Tampu Family · Ruang Kedua",
+  techno:"TECHNO-WANDRI · Musik", game:"Game & Tool GABUT'ers",
+  auto:"Otomatisasi & Jadwal", prinsip:"Prinsip Kerja"};
+
+var CARDS = [
+  /* ---- LOOK AT ME ---- */
+  {cat:"look", title:"Posting Otomatis Look At Me — Tugas Utama",
+   desc:"Video kecantikan tayang per jam di lima platform, 07.44–21.44 WIB, minimal 5 posting per platform per hari.",
+   tags:["Per jam","07.44–21.44 WIB","5 platform"],
+   detail:["Format baru: suara asli model yang berbicara sendiri, ekspresi dan gerakan bibir jadi fokus, latar hanya efek suasana kegiatan dan sekitar.",
+           "Tanpa musik, tanpa humming, tanpa suara narasi tambahan.",
+           "Wajah dan persona konsisten di dalam satu video; persona berganti antarposting.",
+           "Gaun, baju, dan dress bervariasi warna dan bentuknya — kombinasi yang sama tidak berurutan.",
+           "Kredit caption video: suara model & ambience alami — Look At Me."],
+   links:[["YouTube @lookatmeon15","https://www.youtube.com/@lookatmeon15"],
+          ["Instagram look.at.me.15","https://www.instagram.com/look.at.me.15/"],
+          ["TikTok @lookatme1525","https://www.tiktok.com/@lookatme1525"]]},
+  {cat:"look", title:"Kanal Look At Me di Semua Platform",
+   desc:"Satu brand kecantikan, lima rumah: YouTube, Instagram, Threads, TikTok, dan Facebook, plus blog resmi.",
+   tags:["YouTube","Instagram","Threads","TikTok","Facebook","Blog"],
+   detail:["YouTube @lookatmeon15 — video dan postingan gambar tips kecantikan.",
+           "Instagram look.at.me.15 dan Threads @look.at.me.15 — konten yang sama, caption multibahasa.",
+           "TikTok @lookatme1525 — label konten AI menyala di setiap posting.",
+           "Facebook: profil Look Atme, Page Look At Me, dan grup publik Look At Me Community.",
+           "Blog lookatmeon15.blogspot.com — artikel dan arsip brand."],
+   links:[["Blog Look At Me","https://lookatmeon15.blogspot.com/"],
+          ["Halaman Look At Me","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/look-at-me.html"]]},
+  {cat:"look", title:"Beauty For U — Sister Page Harian",
+   desc:"Page pendamping bertema kecantikan yang posting setiap hari, bergilir tujuh topik perawatan.",
+   tags:["Harian ±11.08 WIB","7 topik bergilir"],
+   detail:["Satu foto plus tips kecantikan setiap hari, topik berputar: skincare pagi, makeup, rambut & hijab, fashion, sampai night routine.",
+           "Tautan ke Page utama Look At Me hanya 2–3 kali seminggu agar tetap alami.",
+           "Bagian dari jaringan Page pendamping yang tumbuh bertahap dan aman."],
+   links:[]},
+  {cat:"look", title:"Halaman Promosi 12 Bahasa",
+   desc:"Satu halaman promosi Look At Me baru setiap hari, judulnya bergilir 12 bahasa, terbit di GitHub Pages.",
+   tags:["Harian ±11.08 WIB","12 bahasa","GitHub Pages"],
+   detail:["Urutan bahasa: Inggris → Indonesia → Jepang → Korea → Mandarin → Latin → Arab → Batak → Manado → Minang → Jawa → Aceh, lalu berputar lagi.",
+           "Edisi Minang “Caliak Rancak Ambo” sudah tayang; edisi Jawa berikutnya.",
+           "Publikasi publik lewat GitHub Pages, bukan muse.ai."],
+   links:[["GitHub Pages kita","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"]]},
+
+  /* ---- TAMPU FAMILY ---- */
+  {cat:"tampu", title:"Tampu Family — Kelapa & Ikan Segar",
+   desc:"Usaha keluarga di Pangkalan Kerinci, Riau: kelapa ijo, kuning, dan hibrida, bibit kelapa, serta ikan segar. Buka 07.00–18.00.",
+   tags:["Pangkalan Kerinci, Riau","Buka 07.00–18.00"],
+   detail:["Kelapa ijo, kelapa kuning, dan kelapa hibrida — buah segar dan bibit kelapa.",
+           "Ikan segar: patin, dori, gurami, dan lele.",
+           "Harga tidak diterbitkan di halaman publik; tanya langsung untuk harga hari ini."],
+   links:[["Laman penjualan","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/tampu-family.html"],
+          ["Blog Tampu Family","https://tampu-family.blogspot.com/"]]},
+  {cat:"tampu", title:"Blog & Kanal Tampu Family",
+   desc:"Artikel blog tiap Selasa dan Sabtu, dibagikan ke Page Tampu Family, grup komunitas, dan Page Nature & Health.",
+   tags:["Selasa & Sabtu 09.31 WIB","Page + Grup + Blog"],
+   detail:["Artikel blog tampu-family.blogspot.com terbit Selasa dan Sabtu sekitar 09.31 WIB.",
+           "Setiap artikel dibagikan ke Page Tampu Family, grup Tampu Family Community, dan Page Nature & Health.",
+           "10 video alam seri TAMPU FAMILY antre tayang bertahap di kanal-kanal ini."],
+   links:[["Blog Tampu Family","https://tampu-family.blogspot.com/"]]},
+  {cat:"tampu", title:"Nature & Health — Page Harian",
+   desc:"Page pendamping bertema tanaman, tanaman obat, dan alam Pelalawan, posting setiap hari tanpa klaim penyembuhan.",
+   tags:["Harian ±13.46 WIB","Tanaman & alam"],
+   detail:["Konten tanaman, tanaman obat, dan kekayaan alam Pelalawan.",
+           "Tanpa klaim menyembuhkan penyakit — edukasi dan apresiasi alam saja.",
+           "Ikut membagikan artikel blog Tampu Family dan video alam seri TAMPU FAMILY."],
+   links:[]},
+
+  /* ---- TECHNO-WANDRI ---- */
+  {cat:"techno", title:"TECHNO-WANDRI — Artis Musik Kita",
+   desc:"Satu-satunya artis yang lagunya dipakai di konten foto Look At Me, lengkap dengan katalog lagu dan lirik.",
+   tags:["Katalog lagu + lirik","Konten foto saja"],
+   detail:["Lagu TECHNO-WANDRI hanya untuk konten foto, dipilih dari library resmi platform dan dikreditkan dengan judul persisnya.",
+           "Video Look At Me tidak memakai musik sama sekali — fokus suara model.",
+           "Katalog lagu beserta lirik dicek pembaruannya setiap hari."],
+   links:[["Halaman lagu TECHNO-WANDRI","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/lagu-techno-wandri.html"]]},
+  {cat:"techno", title:"Playlist YouTube Music & News",
+   desc:"Dua playlist publik yang dikurasi setiap hari: lagu TECHNO-WANDRI dan video kanal pilihan.",
+   tags:["Refresh harian ±08.08 WIB","Kurasi saja"],
+   detail:["Playlist “music”: lagu-lagu baru TECHNO-WANDRI, maksimal 5 per hari.",
+           "Playlist “news”: video baru dari kanal pilihan kita, maksimal 5 per kanal per hari, duplikat dilewati.",
+           "Kurasi murni — tanpa memutar, menyukai, atau engagement buatan."],
+   links:[]},
+  {cat:"techno", title:"15 Video Teknologi + 2 Music Video",
+   desc:"Seri video teknologi dan music video TECHNO-WANDRI yang antre tayang hanya di kanal terkait.",
+   tags:["17 video antre","Kanal terkait saja"],
+   detail:["15 video teknologi: dari How Computers Work, Internet of Things, Cybersecurity, sampai Quantum Computing dan Edge Computing.",
+           "2 music video: “Shadow Eclipse” dan “Gue - Penguasa Semesta”.",
+           "Tayang bertahap bergiliran, tidak dicampur ke kanal kecantikan Look At Me."],
+   links:[["Halaman lagu","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/lagu-techno-wandri.html"]]},
+
+  /* ---- GAME & TOOL ---- */
+  {cat:"game", title:"Fighting Sungai Baung OKI",
+   desc:"Game fighting buatan kita di GitHub Pages — pintu depan GABUT'ers, dengan karakter dan arena buatan pemain.",
+   tags:["Game utama","GitHub Pages"],
+   detail:["Pemain membuat karakter dengan nama unik dan mengunggah arena sendiri.",
+           "Batas wajar per hari menjaga permainan tetap adil; arena unggahan terhapus otomatis setelah satu hari.",
+           "Update game yang selesai langsung terbit ke alamat publik."],
+   links:[["Main sekarang","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"]]},
+  {cat:"game", title:"Arcade 11 Game + Downhill & Kabur",
+   desc:"Koleksi game browser: Arcade berisi 11 game, ditambah Downhill dan Sungai Baung Kabur.",
+   tags:["11 game arcade","Downhill","Sungai Baung Kabur"],
+   detail:["Semua berjalan langsung di browser, tanpa instal.",
+           "Slot demo memakai koin virtual MADESU — hiburan semata, tanpa uang asli."],
+   links:[["Buka GABUT'ers","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"]]},
+  {cat:"game", title:"Tool Kerja & Teknik",
+   desc:"Peralatan browser untuk kerja lapangan: NAIK GAJI konstruksi, tool teknik 10 modul, dan cek baut kunci & torsi.",
+   tags:["NAIK GAJI","10 modul teknik","Baut & torsi"],
+   detail:["NAIK GAJI — bantu hitung dan catat urusan konstruksi.",
+           "Tool teknik 10 modul untuk kebutuhan bengkel dan lapangan.",
+           "Nge Cek Baut Kunci & Torsi — referensi ukuran kunci dan torsi baut."],
+   links:[["Buka GABUT'ers","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"]]},
+  {cat:"game", title:"Buat CV & MARTAROMBO",
+   desc:"Buat CV INGFOKAN LOKER lengkap dengan portofolio, plus MARTAROMBO, langsung dari browser.",
+   tags:["CV + portofolio","MARTAROMBO"],
+   detail:["Buat CV INGFOKAN LOKER — susun CV dan portofolio untuk melamar kerja.",
+           "MARTAROMBO — halaman kreasi kita lainnya di GitHub Pages."],
+   links:[["Buka GABUT'ers","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"]]},
+
+  /* ---- OTOMATISASI ---- */
+  {cat:"auto", title:"15+ Tugas Otomatis Aktif",
+   desc:"Posting, riset, kurasi playlist, blog, halaman promosi, konten Drive, pantau storage, sampai backup — semua terjadwal.",
+   tags:["Setiap hari","Dicek berkala"],
+   detail:["Posting Look At Me per jam 07.44–21.44 WIB; jam malam 23.00–06.59 istirahat.",
+           "Riset lagu, refresh playlist, cek katalog, dan pantau storage di pagi hari.",
+           "Beauty For U, halaman promosi, Nature & Health, dan konten Drive di siang–sore hari.",
+           "Backup pengalaman & repo setiap malam. Lihat garis waktu lengkap di bawah."],
+   links:[["Lihat jadwal harian","#jadwal"]]},
+  {cat:"auto", title:"Backup Harian Pengalaman & Repo",
+   desc:"Setiap malam sekitar 23.11 WIB, pengalaman, skill, memori, log kerja, dan salinan repo GitHub diarsipkan dengan checksum.",
+   tags:["±23.11 WIB","14 arsip terbaru"],
+   detail:["Isi arsip: pengalaman Muse No.15, skill kustom, memori, log posting, catatan kerja, salinan sumber repo dan halaman publik.",
+           "14 arsip terbaru disimpan agar storage tetap lega.",
+           "Kata sandi dan token tidak pernah ikut dibackup."],
+   links:[]},
+  {cat:"auto", title:"Cek Harian & Kejar yang Tertinggal",
+   desc:"Konten di semua sosmed, blog, dan web dicek setiap hari; folder Drive dicek untuk video baru.",
+   tags:["Update selalu","Anti ketinggalan"],
+   detail:["Setiap kegagalan atau tugas yang terlewat dicek penyebabnya, dikejar kalau aman, lalu dilaporkan.",
+           "Tiga folder Drive (teknologi, alam, music video) dicek setiap hari sekitar 15.40 WIB.",
+           "Pantau storage tiap pagi — peringatan hanya bila pemakaian ≥85% atau sisa <20 GB."],
+   links:[["Lihat antrean video","#antre"]]},
+
+  /* ---- PRINSIP ---- */
+  {cat:"prinsip", title:"Promosi Sah, Tanpa Engagement Buatan",
+   desc:"Pertumbuhan organik saja: kurasi playlist tanpa memutar atau menyukai, satu akun nyata per platform.",
+   tags:["Organik","Satu akun nyata"],
+   detail:["Tidak ada like, subscribe, komentar, atau kunjungan buatan.",
+           "Satu akun nyata per platform; jaringan Page pendamping tumbuh bertahap, maksimal satu Page baru per hari dan berjarak hari."],
+   links:[]},
+  {cat:"prinsip", title:"Berhenti 24 Jam Bila Platform Memperingatkan",
+   desc:"Begitu ada batas, pembatasan, atau peringatan dari platform, platform itu berhenti 24 jam dan kata persisnya dilaporkan.",
+   tags:["Aman untuk akun","Laporan jujur"],
+   detail:["Tidak memaksa posting menembus batas platform.",
+           "Label konten AI selalu menyala di platform yang menyediakannya.",
+           "Konten tiap seri hanya tayang di kanal yang terkait dengan serinya."],
+   links:[]},
+  {cat:"prinsip", title:"Publik Lewat GitHub / Cloudflare",
+   desc:"Halaman publik diterbitkan ke GitHub Pages atau Cloudflare; muse.ai hanya untuk pratinjau pribadi.",
+   tags:["GitHub Pages","Cloudflare menyusul"],
+   detail:["12+ halaman publik sudah pindah ke GitHub Pages.",
+           "Halaman Laporan No.15 ini diterbitkan ke repo GitHub baru, terpisah dari repo GABUT'ers.",
+           "Cloudflare Pages disiapkan sebagai rumah publik utama berikutnya."],
+   links:[["GitHub Pages kita","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"]]}
+];
+
+var SCHEDULE = [
+  {t:"07.44", what:"Posting Look At Me dimulai", desc:"Lalu per jam sampai 21.44 WIB di YouTube, Instagram, Threads, TikTok, Facebook."},
+  {t:"07.54", what:"Riset lagu TECHNO-WANDRI", desc:"Cari dan catat lagu baru untuk katalog dan playlist."},
+  {t:"08.08", what:"Refresh playlist music & news", desc:"Kurasi harian, maksimal 5 lagu dan 5 video per kanal, tanpa duplikat."},
+  {t:"09.17", what:"Cek katalog lagu", desc:"Pastikan katalog lagu dan lirik TECHNO-WANDRI selalu terbaru."},
+  {t:"09.28", what:"Pantau storage", desc:"Peringatan hanya bila pemakaian ≥85% atau sisa ruang <20 GB."},
+  {t:"09.31", what:"Blog Tampu Family (Selasa & Sabtu)", desc:"Artikel baru, dibagikan ke Page Tampu, grup komunitas, dan Nature & Health."},
+  {t:"11.08", what:"Beauty For U + halaman promosi", desc:"Posting harian sister Page dan satu halaman promosi bahasa berikutnya."},
+  {t:"13.46", what:"Nature & Health harian", desc:"Tanaman, tanaman obat, dan alam Pelalawan."},
+  {t:"15.40", what:"Konten Drive + cek folder", desc:"Satu video TAMPU FAMILY dan satu video TECHNO-WANDRI bergiliran; folder dicek untuk video baru."},
+  {t:"21.44", what:"Posting Look At Me terakhir", desc:"Setelah itu jam malam: posting otomatis istirahat 23.00–06.59 WIB."},
+  {t:"23.11", what:"Backup pengalaman & repo", desc:"Arsip harian dengan checksum; 14 arsip terbaru disimpan."}
+];
+
+var DRIVE = [
+  {n:15, title:"Teknologi TECHNO-WANDRI", cat:"techno",
+   where:"Tayang hanya di kanal terkait TECHNO-WANDRI, bergiliran dengan music video.",
+   items:["Introduction to Technology","How Computers Work","Internet of Things","Cybersecurity","Virtual Reality","Electric Cars","Augmented Reality","Satellites","Drones","3D Printing","Metaverse","Quantum Computing","Blockchain","Self-Driving Cars","Edge Computing"]},
+  {n:10, title:"Alam TAMPU FAMILY", cat:"tampu",
+   where:"Tayang di Page Tampu Family, grup komunitas, dan Nature & Health.",
+   items:["My Beautiful Garden","Fresh Fruits","Rose Garden","Fresh Vegetables","Sunflower Garden","Fresh Fish from My Pond","Fresh Coconut","Orchid Garden","Butterfly Garden","Fresh Mangoes"]},
+  {n:2, title:"Music Video TECHNO-WANDRI", cat:"techno",
+   where:"Tayang hanya untuk keperluan musik TECHNO-WANDRI dan halaman lagu.",
+   items:["Shadow Eclipse","Gue - Penguasa Semesta"]}
+];
+
+var PRINSIP = [
+  {ico:'<path d="M12 21s-7-4.6-9.5-9C.9 8.9 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.4h3C14.4 6.1 15.8 5 17.8 5c3.6 0 5.3 3.9 3.7 7C19 16.4 12 21 12 21Z" transform="scale(.92) translate(1,0)"/>',
+   h:"Organik & sah", p:"Promosi tanpa engagement buatan — tidak ada like, subscribe, atau kunjungan palsu. Pertumbuhan datang dari kontennya sendiri."},
+  {ico:'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+   h:"Aman untuk akun", p:"Satu akun nyata per platform. Ada peringatan atau batas dari platform? Berhenti 24 jam, lalu laporkan kata persisnya."},
+  {ico:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+   h:"Konten di kanal yang tepat", p:"Kecantikan di Look At Me, alam di Tampu Family, teknologi & musik di TECHNO-WANDRI. Tidak dicampur sembarangan."},
+  {ico:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>',
+   h:"Selalu diperbarui", p:"Semua sosmed, blog, dan web dicek setiap hari. Yang tertinggal dikejar, yang baru langsung masuk antrean."},
+  {ico:'<path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+   h:"Backup tiap malam", p:"Pengalaman, skill, memori, dan repo diarsipkan harian dengan checksum. Rahasia tidak pernah ikut dibackup."},
+  {ico:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
+   h:"Publik yang benar-benar publik", p:"Halaman untuk umum terbit di GitHub Pages atau Cloudflare. Ruang pratinjau pribadi tetap pribadi."}
+];
+
+var FOOTLINKS = [
+  ["🎮 GABUT'ers — Game & Tool","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/"],
+  ["💄 Halaman Look At Me","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/look-at-me.html"],
+  ["🥥 Laman Tampu Family","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/tampu-family.html"],
+  ["🎵 Lagu TECHNO-WANDRI","https://lookatme-cmd-ui.github.io/gabuters-sungai-baung-oki/lagu-techno-wandri.html"],
+  ["📝 Blog Tampu Family","https://tampu-family.blogspot.com/"],
+  ["📝 Blog Look At Me","https://lookatmeon15.blogspot.com/"],
+  ["▶️ YouTube @lookatmeon15","https://www.youtube.com/@lookatmeon15"],
+  ["📸 Instagram look.at.me.15","https://www.instagram.com/look.at.me.15/"],
+  ["🎬 TikTok @lookatme1525","https://www.tiktok.com/@lookatme1525"]
+];
+
+/* ================= RENDER ================= */
+function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var grid=document.getElementById("grid"), tabsBox=document.getElementById("tabs"),
+    search=document.getElementById("search"), note=document.getElementById("resultNote"),
+    empty=document.getElementById("empty");
+var activeCat="semua";
+
+CATS.forEach(function(c){
+  var n = c.id==="semua" ? CARDS.length : CARDS.filter(function(x){return x.cat===c.id;}).length;
+  var b=el('<button type="button" class="tab" data-cat="'+c.id+'" aria-pressed="'+(c.id==="semua")+'">'+
+           esc(c.label)+'<span class="count">'+n+'</span></button>');
+  b.addEventListener("click",function(){
+    activeCat=c.id;
+    tabsBox.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed", t===b ? "true":"false");});
+    render();
+  });
+  tabsBox.appendChild(b);
+});
+
+function cardHTML(c){
+  var tags=c.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("");
+  var items=c.detail.map(function(d){return "<li>"+esc(d)+"</li>";}).join("");
+  var links=c.links.map(function(l){
+    var ext=l[1].charAt(0)!=="#";
+    return '<a href="'+l[1]+'"'+(ext?' target="_blank" rel="noopener"':"")+'>'+esc(l[0])+(ext?" ↗":"")+"</a>";
+  }).join("");
+  return '<article class="card" data-cat="'+c.cat+'">'+
+    '<div class="bar b-'+c.cat+'"></div>'+
+    '<div class="body"><div class="cat c-'+c.cat+'">'+esc(CAT_LABEL[c.cat])+'</div>'+
+    "<h3>"+esc(c.title)+"</h3><p>"+esc(c.desc)+'</p><div class="tags">'+tags+"</div></div>"+
+    '<div class="detail"><ul>'+items+"</ul>"+
+    (links?'<div class="links">'+links+"</div>":"")+"</div>"+
+    '<div class="foot"><button type="button" class="toggle" aria-expanded="false">Lihat rincian <span class="chev" aria-hidden="true">▾</span></button></div>'+
+    "</article>";
+}
+
+function render(){
+  var q=search.value.trim().toLowerCase();
+  var shown=CARDS.filter(function(c){
+    if(activeCat!=="semua" && c.cat!==activeCat) return false;
+    if(!q) return true;
+    var hay=(c.title+" "+c.desc+" "+c.tags.join(" ")+" "+c.detail.join(" ")+" "+CAT_LABEL[c.cat]).toLowerCase();
+    return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
+  });
+  grid.innerHTML=shown.map(cardHTML).join("");
+  empty.className="empty"+(shown.length?"":" show");
+  note.textContent = shown.length===CARDS.length
+    ? "Menampilkan semua "+CARDS.length+" kartu data & tugas. Klik kartu untuk rincian dan tautannya."
+    : "Menampilkan "+shown.length+" dari "+CARDS.length+" kartu.";
+  grid.querySelectorAll(".card").forEach(function(card){
+    var btn=card.querySelector(".toggle");
+    btn.addEventListener("click",function(){
+      var open=card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open?"true":"false");
+      btn.firstChild.textContent = open ? "Tutup rincian " : "Lihat rincian ";
+    });
+  });
+}
+search.addEventListener("input",render);
+render();
+
+/* timeline */
+var tl=document.getElementById("timeline");
+tl.innerHTML=SCHEDULE.map(function(s){
+  return '<div class="titem" data-time="'+s.t+'"><span class="time">'+s.t+'</span>'+
+         '<span class="what">'+esc(s.what)+'</span><span class="desc">'+esc(s.desc)+"</span></div>";
+}).join("");
+
+function wibNow(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+    var p=parts.split(":"); return {h:+p[0]%24, m:+p[1]};
+  }catch(e){ var d=new Date(); return {h:d.getHours(), m:d.getMinutes()}; }
+}
+function paintSchedule(){
+  var now=wibNow(), nowMin=now.h*60+now.m;
+  document.getElementById("clockWib").textContent=
+    ("0"+now.h).slice(-2)+"."+("0"+now.m).slice(-2)+" WIB sekarang";
+  var nextIdx=-1;
+  SCHEDULE.forEach(function(s,i){
+    var p=s.t.split("."), mins=(+p[0])*60+(+p[1]);
+    if(nextIdx<0 && mins>nowMin) nextIdx=i;
+  });
+  var items=tl.querySelectorAll(".titem");
+  items.forEach(function(it,i){
+    it.classList.remove("done","next");
+    var badge=it.querySelector(".badge"); if(badge) badge.remove();
+    if(nextIdx===-1 || i<nextIdx) it.classList.add("done");
+    if(i===nextIdx){
+      it.classList.add("next");
+      var b=document.createElement("span"); b.className="badge"; b.textContent="Berikutnya";
+      it.querySelector(".what").appendChild(b);
+    }
+  });
+  document.getElementById("nextTask").innerHTML = nextIdx>-1
+    ? "Tugas berikutnya: <b>"+esc(SCHEDULE[nextIdx].what)+"</b> pukul "+SCHEDULE[nextIdx].t+" WIB."
+    : "Semua tugas terjadwal hari ini sudah lewat jamnya — berikutnya <b>"+esc(SCHEDULE[0].what)+"</b> besok pukul "+SCHEDULE[0].t+" WIB.";
+}
+paintSchedule();
+setInterval(paintSchedule,60000);
+
+/* drive inventory */
+document.getElementById("drive").innerHTML=DRIVE.map(function(d){
+  return '<div class="col"><div class="n c-'+d.cat+'">'+d.n+'</div>'+
+    "<h3>"+esc(d.title)+'</h3><p class="where">'+esc(d.where)+"</p><ol>"+
+    d.items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("")+"</ol></div>";
+}).join("");
+
+/* principles */
+document.getElementById("prins").innerHTML=PRINSIP.map(function(p){
+  return '<div class="prin"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p.ico+"</svg></div>"+
+    "<h3>"+esc(p.h)+"</h3><p>"+esc(p.p)+"</p></div>";
+}).join("");
+
+/* footer links */
+document.getElementById("footlinks").innerHTML=FOOTLINKS.map(function(l){
+  return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+"</a>";
+}).join("");
+
+/* animated counters */
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".stat .num").forEach(function(n){
+  var target=+n.getAttribute("data-count"), suffix=n.getAttribute("data-suffix")||"";
+  if(reduce){ n.textContent=target+suffix; return; }
+  var start=null;
+  function step(ts){
+    if(!start) start=ts;
+    var k=Math.min((ts-start)/1100,1);
+    n.textContent=Math.round(target*(1-Math.pow(1-k,3)))+ (k===1?suffix:"");
+    if(k<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+});
+</script>
+</body>
+</html>
